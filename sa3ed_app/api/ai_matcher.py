@@ -165,7 +165,7 @@ class AIPersonMatcher:
                 match_doc.face_similarity = image_sim
                 match_doc.gender_similarity = gender_sim
                 match_doc.age_similarity = age_sim
-                match_doc.save()
+                match_doc.save(ignore_permissions=True)
                 return match_doc.name
             else:
                 match_doc = frappe.get_doc({
@@ -179,7 +179,7 @@ class AIPersonMatcher:
                     "match_status": "Pending",
                     "match_date": frappe.utils.now_datetime()
                 })
-                match_doc.insert()
+                match_doc.insert(ignore_permissions=True)
                 return match_doc.name
                 
         except Exception as e:
